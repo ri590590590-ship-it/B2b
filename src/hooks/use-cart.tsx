@@ -179,7 +179,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (state.items.length > 0 || state.itemCount > 0) {
       saveCartToStorage(state);
     }
-  }, [state]);
+  }, [state.items, state.itemCount, state.subtotal]);
 
   const addItem = useCallback((item: CartItem) => {
     dispatch({ type: "ADD_ITEM", payload: item });

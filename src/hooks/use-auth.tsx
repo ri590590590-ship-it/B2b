@@ -32,6 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchProfile = useCallback(async (userId: string) => {
     const supabase = createClient();
+    if (!supabase) return;
     const { data } = await supabase
       .from("profiles")
       .select("*")
@@ -45,6 +46,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const supabase = createClient();
+
+    // If Supabase is not configured, skip auth and show public content
+    if (!supabase) {
+      setIsLoading(false);
+      return;
+    }
 
     // Get initial session
     supabase.auth.getUser().then(({ data: { user } }) => {
@@ -74,6 +81,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (email: string, password: string) => {
       const supabase = createClient();
+      if (!supabase) {
+        return { error: "Supabase is not configured. Set up environment variables to sign in." };
+      }
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -86,6 +96,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = useCallback(
     async (email: string, password: string, fullName: string) => {
       const supabase = createClient();
+      if (!supabase) {
+        return { error: "Supabase is not configured. Set up environment variables to sign up." };
+      }
       const { error } = await supabase.auth.signUp({
         email,
         password,
@@ -102,7 +115,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     const supabase = createClient();
-    await supabase.auth.signOut();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
     setUser(null);
     setProfile(null);
   }, []);

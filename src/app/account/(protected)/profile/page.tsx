@@ -21,6 +21,11 @@ export default function ProfilePage() {
     setMessage(null);
 
     const supabase = createClient();
+    if (!supabase) {
+      setMessage({ type: "error", text: "Supabase is not configured. Set up environment variables to update your profile." });
+      setIsSaving(false);
+      return;
+    }
     const { error } = await supabase
       .from("profiles")
       .update({

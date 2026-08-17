@@ -1,5 +1,6 @@
 import { getProducts, getCategories } from "@/lib/db";
 import ProductGrid from "@/components/products/ProductGrid";
+import SortSelect from "@/components/products/SortSelect";
 import Link from "next/link";
 import type { Product, Category } from "@/types";
 
@@ -106,25 +107,7 @@ export default async function ProductsContent({
               </p>
               <div className="flex items-center gap-2">
                 <label className="text-sm text-neutral-600">Sort by:</label>
-                <form>
-                  <select
-                    name="sort"
-                    defaultValue={sort}
-                    onChange={(e) => {
-                      const url = new URL(window.location.href);
-                      url.searchParams.set("sort", e.target.value);
-                      url.searchParams.set("page", "1");
-                      window.location.href = url.toString();
-                    }}
-                    className="input-field w-auto"
-                  >
-                    <option value="name-asc">Name: A-Z</option>
-                    <option value="name-desc">Name: Z-A</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                    <option value="newest">Newest First</option>
-                  </select>
-                </form>
+                <SortSelect currentSort={sort} />
               </div>
             </div>
 

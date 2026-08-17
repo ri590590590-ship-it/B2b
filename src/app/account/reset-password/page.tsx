@@ -16,6 +16,11 @@ export default function ResetPasswordPage() {
     setIsLoading(true);
 
     const supabase = createClient();
+    if (!supabase) {
+      setError("Supabase is not configured. Set up environment variables to enable password reset.");
+      setIsLoading(false);
+      return;
+    }
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(
       email,
       {
