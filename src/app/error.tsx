@@ -1,24 +1,31 @@
-"use client";
+'use client'
 
-export default function ErrorPage({
+import { useEffect } from 'react'
+import Button from '@/components/ui/Button'
+
+export default function Error({
   error,
   reset,
 }: {
-  error: Error & { digest?: string };
-  reset: () => void;
+  error: Error & { digest?: string }
+  reset: () => void
 }) {
+  useEffect(() => {
+    console.error(error)
+  }, [error])
+
   return (
-    <div className="container-custom flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-      <div className="text-6xl font-bold text-error-200">!</div>
-      <h1 className="mt-4 text-3xl font-bold text-neutral-900">
-        Something went wrong
-      </h1>
-      <p className="mt-2 max-w-md text-neutral-500">
-        An unexpected error occurred. Please try again.
-      </p>
-      <button onClick={reset} className="btn-primary btn-md mt-8">
-        Try Again
-      </button>
+    <div className="flex min-h-[60vh] items-center justify-center px-4">
+      <div className="card-surface max-w-md p-10 text-center">
+        <span className="text-5xl" aria-hidden>
+          ⚠️
+        </span>
+        <h2 className="mt-4 font-display text-3xl font-bold text-white">Something went wrong</h2>
+        <p className="mt-3 text-gray-400">We apologize for the inconvenience. Please try again.</p>
+        <div className="mt-6 flex justify-center">
+          <Button onClick={() => reset()}>Try again</Button>
+        </div>
+      </div>
     </div>
-  );
+  )
 }

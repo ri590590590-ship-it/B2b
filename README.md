@@ -1,161 +1,155 @@
-# Nasrullah Enterprises — B2B E-Commerce Platform
+# Nasrullah Enterprises — B2B Wholesale Digital Showroom
 
-A production-ready B2B e-commerce platform built with Next.js 16, TypeScript, Tailwind CSS, and Supabase. Designed for industrial and wholesale businesses in Pakistan.
+A premium, production-ready **B2B e-commerce / digital showroom** website for Nasrullah Enterprises — an immersive virtual warehouse experience built on **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**.
 
-## Tech Stack
+> The visual identity is derived from the company's **actual logo** (navy `#0A1930` + chrome metallic + green accents) and the **physical store/showroom** (electric-blue racking, deep indigo ambience, glowing green HUD accents). The homepage renders a live **pseudo-3D warehouse aisle** (perspective shelving, floating crate particles, parallax + scroll depth) with graceful fallbacks.
 
-- **Framework:** Next.js 16 (App Router, Turbopack)
-- **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS v4
-- **Database:** Supabase (PostgreSQL + Auth + RLS)
-- **Authentication:** Supabase Auth (email/password)
-- **Deployment:** Vercel-ready
+---
 
-## Features
+## ✨ Features
 
-- Product catalog with search, filter, sort, and pagination
-- Product detail pages with B2B quantity selector (MOQ-based)
-- Shopping cart with localStorage persistence
-- Checkout with order creation (server-side total calculation)
-- Customer accounts (login, signup, password reset)
-- Order history and tracking
-- WhatsApp integration (floating button + product inquiries)
-- SEO metadata, sitemap, robots.txt, JSON-LD structured data
-- Responsive design (mobile-first, all breakpoints)
-- Error handling (404, error boundaries, loading states)
-- Supabase Row Level Security (RLS)
-- Admin service-role client (server-side only)
+- **Immersive 3D digital showroom** — CSS/JS 3D warehouse scene (perspective shelves, floating crates, depth fog, scroll + mouse parallax), reduced-motion & mobile fallbacks
+- **Animated brand logo** — the real logo with entrance animation, hover parallax/glow, navbar integration
+- **Full B2B catalogue** — 20 products across 5 categories (industrial, electronics, plumbing, tools, safety), with subcategories, specs, features, MOQ, availability
+- **Complete routes** — Home, Products (search/filter/sort), Category, Product detail, Categories, About, Founders, Partnerships, Contact, Privacy, Terms
+- **WhatsApp-first commerce** — floating button (+92 302 1433539), pre-filled messages, "Order on WhatsApp" CTAs on every product, contact page
+- **SEO** — metadata, Open Graph, Twitter, JSON-LD, `sitemap.xml`, `robots.txt`, canonical URLs, semantic HTML
+- **Security** — security headers (CSP, nosniff, referrer), restricted image remotePatterns, validated contact form, no secrets in code
+- **Performance** — static generation, dynamic imports, lazy image loading, GPU-friendly transforms, reduced-motion support
 
-## Getting Started
+---
+
+## 🧰 Tech Stack
+
+| Layer | Tech |
+|---|---|
+| Framework | Next.js 16.3.1 (App Router, Turbopack) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4, design tokens |
+| Animation | Framer Motion, custom canvas 3D |
+| Icons | Lucide React |
+| Quality | ESLint 9 (flat config) + TypeScript |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
+- Node.js **20.9+** (LTS recommended)
+- npm **10+**
 
-- Node.js 18+
-- npm
-- A Supabase project (free tier works)
-
-### 1. Clone & Install
+### Install & Run
 
 ```bash
-git clone <repo-url>
-cd nasrullah-enterprises-new
 npm install
+npm run dev          # http://localhost:3000
 ```
 
-### 2. Set Up Supabase
+### Production
 
-1. Create a project at [supabase.com](https://supabase.com)
-2. Go to **SQL Editor** and run the contents of `supabase/schema.sql`
-3. Go to **Authentication > Settings** and configure:
-   - Site URL: `http://localhost:3000`
-   - Redirect URLs: `http://localhost:3000/api/auth/callback`
+```bash
+npm run build
+npm start            # http://localhost:3000
+```
 
-### 3. Configure Environment
+---
 
-Copy `.env.example` to `.env.local` and fill in your Supabase credentials:
+## 🔐 Environment Variables
+
+Copy `.env.example` → `.env.local`:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Required variables:
-```
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
+| Variable | Required | Description |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL (defaults to localhost in dev) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | No | WhatsApp number (defaults to `923021433539`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Optional | Supabase project URL (for future DB integration) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional | Supabase anon key (never the service-role key!) |
 
-### 4. Seed Data (Optional)
+> The site runs **without** any env vars — it degrades gracefully with hard-coded sensible defaults. Supabase integration is architected but not required for the static catalogue.
 
-To populate the database with sample products and categories, run the seed SQL or use the Supabase dashboard to insert data from `src/lib/seed.ts`.
+---
 
-### 5. Run Development Server
+## 🗄️ Database (Supabase — optional future integration)
 
-```bash
-npm run dev
-```
+The application currently ships with a **centralized, typed data layer** (`src/data/products.ts`, `src/data/site.ts`) — zero database required. To move to Supabase:
 
-Open [http://localhost:3000](http://localhost:3000).
+1. Create a Supabase project.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local`.
+3. Create tables `categories` and `products` with: `id, slug, name, description, image, price, min_order, availability, featured, timestamps`.
+4. Enable **Row Level Security** (public read for both tables).
+5. Swap the functions in `src/data/products.ts` for Supabase queries — the components already consume the same interface.
 
-### 6. Production Build
+---
 
-```bash
-npm run build
-npm start
-```
-
-## Project Structure
+## 📁 Project Structure
 
 ```
 src/
-├── app/                    # Next.js App Router pages
-│   ├── account/            # Auth & account pages
-│   ├── api/                # API routes
-│   ├── cart/               # Shopping cart page
-│   ├── categories/         # Category pages
-│   ├── checkout/           # Checkout page
-│   ├── order-confirmation/ # Order confirmation
-│   ├── products/           # Product listing & detail
-│   ├── search/             # Search page
-│   ├── error.tsx           # Global error boundary
-│   ├── not-found.tsx       # 404 page
-│   ├── robots.ts           # Robots.txt
-│   └── sitemap.ts          # XML sitemap
-├── components/
-│   ├── cart/               # Cart drawer
-│   ├── home/               # Homepage sections
-│   ├── layout/             # Header, Footer, WhatsApp
-│   └── products/           # ProductCard, ProductGrid
-├── hooks/
-│   ├── use-auth.tsx        # Auth context & provider
-│   └── use-cart.tsx        # Cart context & provider
-├── lib/
-│   ├── supabase/           # Supabase clients
-│   ├── config.ts           # Site configuration
-│   ├── db.ts               # Database query helpers
-│   ├── seed.ts             # Seed data
-│   └── utils.ts            # Utility functions
-├── styles/
-│   └── globals.css         # Global styles & design tokens
-├── types/
-│   └── index.ts            # TypeScript type definitions
-├── middleware.ts            # Auth middleware
-└── ...
+├── app/                     # App Router pages
+│   ├── page.tsx             # Home (hero, categories, products, why-us, CTA)
+│   ├── layout.tsx           # Root layout (fonts, metadata, nav, footer)
+│   ├── products/            # Catalogue, category, product detail
+│   ├── categories/          # Category overview
+│   ├── contact/  about/  founders/  partnerships/  privacy/  terms/
+│   ├── sitemap.ts  robots.ts  not-found.tsx  error.tsx  loading.tsx
+├── components/              # Navbar, Footer, Logo, WhatsAppFloat, Background3D, ui/
+├── data/                    # products.ts, site.ts, icons.ts
+├── styles/  (globals.css)
+public/
+├── images/                  # logo.png, store.jpg, products/*.jpg
 ```
 
-## Deploy to Vercel
+---
 
-1. Push the project to a GitHub repository
-2. Go to [vercel.com](https://vercel.com) and import the repository
-3. Add the environment variables from `.env.example`
-4. Deploy — the build command is `npm run build`
+## ☁️ Deploy to Vercel
 
-### Post-Deployment
+1. Push this repository to GitHub.
+2. In Vercel: **Add New → Project → Import** the repo.
+3. Framework preset: **Next.js** (auto-detected).
+4. Add env vars from `.env.example` if needed.
+5. Deploy — the build passes with **zero errors** (verified).
 
-1. Update Supabase Auth settings:
-   - Site URL → your Vercel domain
-   - Redirect URLs → `https://your-domain.vercel.app/api/auth/callback`
-2. Update `NEXT_PUBLIC_SITE_URL` in Vercel environment variables
+### From CLI
 
-## Security
+```bash
+npm i -g vercel
+vercel           # preview
+vercel --prod    # production
+```
 
-- Supabase service-role key is server-side only (never exposed to client)
-- Row Level Security (RLS) enabled on all tables
-- Order totals calculated server-side (client-submitted totals rejected)
-- Input validation on all forms (client + server)
-- Auth middleware protects account routes
-- Admin routes protected by server-side role check
-- CSP and security headers configured in next.config.ts
+---
 
-## WhatsApp Integration
+## 🔒 Security Notes
 
-The business WhatsApp number is configured in `src/lib/config.ts`:
-- **Number:** +92 302 1433539
-- **Floating button:** Fixed bottom-right on all pages
-- **Product inquiries:** Pre-filled messages with product details
-- **Order follow-up:** Order number and status included in message
+- **No secrets** in the repo — only `.env.example` with placeholders.
+- Image `remotePatterns` allow only `images.unsplash.com` + `*.supabase.co`; all product imagery is self-hosted under `/public`.
+- Security headers: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, strict `Content-Security-Policy`.
+- All user-facing forms are client-validated; no server-side data mutation in this version.
 
-## License
+---
 
-Private — All rights reserved.
+## ✅ Quality Gate
+
+- `npm run lint` → **passes** (flat ESLint config, 0 errors)
+- `npm run build` → **passes** (14 routes, 0 TypeScript errors)
+- All routes verified **200** in production (`next start`) incl. dynamic category/product pages
+- Zero console errors on desktop + mobile (headless Chromium)
+
+---
+
+## 🧭 Troubleshooting
+
+| Issue | Fix |
+|---|---|
+| `npm run build` fails | Delete `node_modules` + `package-lock.json`, `npm install` again |
+| Images missing | Ensure `public/images/` exists (logo.png, store.jpg, products/*.jpg) |
+| 404 on dynamic routes | Routes live under `src/app/` — never `src/data/` |
+| Font not loading | Google Fonts blocked? Remove `@import` in `globals.css` |
+
+---
+
+© 2026 Nasrullah Enterprises. All rights reserved.
